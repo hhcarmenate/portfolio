@@ -1,0 +1,62 @@
+---
+import Code from './Code.astro';
+import Editor from './Editor.astro';
+import { summary } from '../data/site';
+import { quoted } from '../lib/highlight';
+
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+<section class="duo band">
+  <div class="lay out">
+    <p class="s12 about">
+      15+ years building and modernizing web applications, including lending platforms, banking portals, and internal
+      operations tools. My core stack is <strong>PHP, Laravel, and Vue.js</strong>, with experience in REST APIs,
+      third‑party integrations, background jobs, database performance, and legacy modernization. Currently working with
+      <strong>.NET 10 and Angular 21</strong>.
+    </p>
+    <div class="s4 col">
+      <h3>Highlights</h3>
+      <ul>{summary.highlights.map((h) => <li>{h}</li>)}</ul>
+    </div>
+    <div class="s4 col">
+      <h3>Core stack</h3>
+      <ul class="chips">{summary.coreStack.map((s) => <li>{s}</li>)}</ul>
+    </div>
+    <div class="s4 col">
+      <h3>Trusted experience</h3>
+      <ul class="logos">
+        {summary.trusted.map((t) => (
+          <li><a href={t.href} {...external} aria-label={`${t.name} on LinkedIn (opens in new tab)`}><img src={t.logo} alt="" />{t.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="lay in" aria-hidden="true">
+    <div class="s12 about">
+      <Code
+        lines={[
+          'const built = ["lending platforms", "banking portals", "internal operations tools"];',
+          'const coreStack = ["PHP", "Laravel", "Vue.js"];',
+          'const currently = [".NET 10", "Angular 21"];',
+        ]}
+      />
+    </div>
+    <Editor
+      class="s4 col"
+      file="highlights.ts"
+      lines={[
+        'export const banking = "Vue 3 + Vite portal rebuild";',
+        'export const lending = ["multi-brand platform", "SOAP to REST"];',
+        'export const insurance = [".NET 10", "Angular 21", "AI-assisted development"];',
+      ]}
+    />
+    <Editor class="s4 col" file="stack.ts" lines={[`export const stack = [${quoted(summary.coreStack)}];`]} />
+    <Editor
+      class="s4 col"
+      file="trusted.ts"
+      lines={['export const trusted = [', ...summary.trusted.map((t) => `  "${t.name}",`), '];']}
+    />
+  </div>
+</section>

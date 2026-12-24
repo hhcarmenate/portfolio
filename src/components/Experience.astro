@@ -1,313 +1,66 @@
 ---
-// Experience — case-study style timeline (aligned with Hero + Projects)
-interface Role {
-  company: string;
-  role: string;
-  range: string;
-  /** Shows the "Current" badge */
-  current?: boolean;
-  context: string;
-  contributions: string[];
-  impact: { text: string; highlight?: string; after?: string }[];
-  tech: string[];
-}
-
-const roles: Role[] = [
-  {
-    company: 'TBO Bank',
-    role: 'Senior Full-Stack Engineer',
-    range: 'Feb 2025 – Jan 2026',
-    context:
-      'White-label digital banking platform—modernizing customer-facing portals and operational workflows for production scale.',
-    contributions: [
-      'Led full modernization of the customer portal into a production-grade Vue 3 + Vite stack used under real traffic.',
-      'Integrated high-volume loan lifecycle flows and operational ticketing end-to-end across services and UI.',
-      'Strengthened Laravel services with stronger validation, fault handling, and operational resilience.',
-    ],
-    impact: [
-      { text: 'Cut portal load times by roughly ', highlight: '~35%', after: ' after the rebuild.' },
-      { text: 'Shipped production features across core banking modules with measurable UX and ops wins.' },
-    ],
-    tech: ['Laravel', 'Vue 3', 'Vite', 'AWS', 'MySQL', 'Tailwind'],
-  },
-  {
-    company: 'Hyphen',
-    role: 'Senior Full-Stack Engineer',
-    range: 'Sep 2021 – Feb 2025',
-    context:
-      'Product-led lending technology—performance, multi-brand delivery, and services that scale with the business.',
-    contributions: [
-      'Led development of core product features in Laravel and Vue—APIs and interfaces relied on daily in production.',
-      'Designed and optimized backend services and integrations supporting multi-brand white-label deployments.',
-      'Migrated 40+ modules from Vue 2 to Vue 3 + Vite, improving build speed, DX, and end-user performance.',
-    ],
-    impact: [
-      {
-        text: 'Replaced legacy SOAP partner integrations with ',
-        highlight: 'clean REST APIs',
-        after: ', reducing onboarding complexity and long-term maintenance.',
-      },
-      { text: 'Delivered production-ready capabilities across lending modules with clear ownership from schema to UI.' },
-    ],
-    tech: ['Laravel', 'Vue', 'AWS', 'MySQL', 'Tailwind'],
-  },
-  {
-    company: 'KAR Global (High Tech Locksmith)',
-    role: 'Senior PHP / Full-Stack Engineer',
-    range: 'Jun 2016 – Sep 2021',
-    context:
-      'E-commerce and field-service operations—real-time dispatch, mobile touchpoints, and mission-critical reliability.',
-    contributions: [
-      'Built and maintained commerce and service APIs on Laravel powering warehouse, field, and partner workflows.',
-      'Implemented real-time dispatch and presence using Node.js, Socket.io, and Redis pub/sub alongside operational UIs.',
-      'Improved reliability and throughput with AWS Lambda services, disciplined caching, and tuned MySQL workloads.',
-    ],
-    impact: [
-      {
-        text: 'Proprietary CRM and dispatch stack ',
-        highlight: 'in daily field use',
-        after: ', connecting Android apps, OAuth2 APIs, and Firebase messaging.',
-      },
-      { text: 'Raised backend throughput and reduced infra cost through focused service decomposition and observability.' },
-    ],
-    tech: ['Laravel', 'JavaScript', 'Node.js', 'Redis', 'MySQL', 'AWS'],
-  },
-  {
-    company: 'Freelance / Cuba',
-    role: 'Full-Stack Developer',
-    range: '2008 – 2013',
-    context: 'Custom applications across multiple domains—end-to-end delivery with production expectations.',
-    contributions: [
-      'Built and shipped web applications using Symfony and Laravel—from routing and auth to deployment.',
-      'Designed relational schemas and backend architecture for maintainability and reporting needs.',
-      'Delivered full-stack solutions spanning APIs, admin tools, and customer-facing surfaces.',
-    ],
-    impact: [
-      { text: 'Repeatedly took products from requirements to stable production across heterogeneous client environments.' },
-    ],
-    tech: ['Symfony', 'Laravel', 'MySQL', 'JavaScript', 'PHP'],
-  },
-  {
-    company: 'University of Medical Sciences',
-    role: 'Web & Database Engineer',
-    range: '2013 – 2015',
-    context: 'Academic environment—internal systems, sensitive data, and long-term maintainability.',
-    contributions: [
-      'Secured internal web applications and hardened authentication and session handling.',
-      'Designed and optimized databases supporting internal reporting and operational workflows.',
-      'Maintained internal platforms through iterative releases with minimal downtime for staff.',
-    ],
-    impact: [
-      { text: 'Improved trustworthiness and stability of internal tools used by faculty and administration.' },
-    ],
-    tech: ['PHP', 'MySQL', 'Security hardening'],
-  },
-];
+import Code from './Code.astro';
+import SectionHead from './SectionHead.astro';
+import { education, experienceIntro, roles } from '../data/site';
+import { quoted } from '../lib/highlight';
 ---
 
-<section id="experience" class="experience-section mx-auto max-w-7xl px-6 section-spacing reveal">
-  <header class="experience-header max-w-2xl">
-    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-400/85 md:text-xs">Experience</p>
-    <h2 class="h2-divider mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">
-      Production systems, measurable outcomes
-    </h2>
-    <p class="mt-3 text-base leading-relaxed text-slate-400">
-      Not a job listing—evidence of shipping, hardening, and improving software under real constraints: performance,
-      integrations, and operational scale.
-    </p>
-  </header>
-
-  <div class="experience-timeline mt-10 md:mt-12">
-    {
-      roles.map((job, i) => (
-        <article
-          class="experience-entry reveal relative pb-12 md:pb-14 last:pb-0"
-          style={`--reveal-delay: ${i * 48}ms`}
-          aria-labelledby={`exp-${i}-title`}
-        >
-          <span class="experience-node" aria-hidden="true" />
-          <div class="experience-entry-inner grid gap-6 md:grid-cols-[minmax(0,11rem)_1fr] md:gap-10 lg:grid-cols-[minmax(0,13rem)_1fr]">
-            <div class="experience-rail md:pt-0.5">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">{job.range}</p>
-              <p class="mt-2 text-base font-bold leading-snug text-white">{job.company}</p>
-              {job.current ? (
-                <span class="experience-current mt-3 inline-flex rounded-full border border-teal-400/30 bg-teal-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-200/95">
-                  Current
-                </span>
-              ) : null}
-            </div>
-
-            <div class="experience-card glass rounded-3xl p-7 md:p-8">
-              <div class="flex flex-wrap items-start justify-between gap-3">
-                <h3 id={`exp-${i}-title`} class="text-lg font-bold tracking-tight text-white md:text-xl">
-                  {job.role}
-                </h3>
-              </div>
-
-              <p class="mt-4 text-sm leading-relaxed text-slate-300 md:text-[15px]">{job.context}</p>
-
-              <p class="experience-block-label mt-6">Contributions</p>
-              <ul class="experience-bullets mt-3 space-y-2.5 text-sm leading-snug text-slate-300 md:text-[15px]">
-                {job.contributions.map((line) => (
-                  <li class="flex gap-3">
-                    <span class="experience-bullet" aria-hidden="true" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div class="experience-impact mt-6 rounded-2xl border border-gray-200 bg-teal-500/[0.05] px-4 py-3.5 md:px-5 md:py-4">
-                <p class="experience-impact-label">Impact</p>
-                <ul class="mt-2 space-y-2 text-sm leading-relaxed text-slate-200 md:text-[15px]">
-                  {job.impact.map((row) => (
-                    <li>
-                      {row.highlight ? (
-                        <>
-                          {row.text}
-                          <strong class="font-semibold text-teal-200/95">{row.highlight}</strong>
-                          {row.after ?? ''}
-                        </>
-                      ) : (
-                        row.text
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <ul class="project-tags mt-6 flex flex-wrap gap-2" aria-label={`${job.company} — technologies`}>
-                {job.tech.map((t) => (
-                  <li class="project-tag">{t}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </article>
-      ))
-    }
+<section id="experience" class="duo sec">
+  <div class="lay out">
+    <SectionHead {...experienceIntro} />
+    {roles.map((job) => (
+      <article class="s12 job">
+        <div class="when">{job.range}</div>
+        <div>
+          <h3>{job.company}</h3>
+          <p class="role">{job.role}</p>
+          <p>{job.context}</p>
+          {job.tech.length > 0 && (
+            <ul class="chips" aria-label={`${job.company} — technologies`}>{job.tech.map((t) => <li>{t}</li>)}</ul>
+          )}
+        </div>
+        <div>
+          <h4>Contributions</h4>
+          <ul>{job.contributions.map((c) => <li>{c}</li>)}</ul>
+          {job.impact && (
+            <>
+              <h4>Impact</h4>
+              <ul>{job.impact.map((row) => <li>{row.text}{row.highlight && <strong>{row.highlight}</strong>}{row.after}</li>)}</ul>
+            </>
+          )}
+        </div>
+      </article>
+    ))}
+    <article class="s12 job">
+      <div class="when">{education.range}</div>
+      <div class="wide">
+        <h3>{education.school}</h3>
+        <p class="role">{education.degree}</p>
+      </div>
+    </article>
+  </div>
+  <div class="lay in" aria-hidden="true">
+    <SectionHead title={experienceIntro.title} module="experience" />
+    {roles.map((job) => (
+      <div class="s12 job">
+        <div class="when"><b class="s">"{job.range}"</b></div>
+        <div class="wide">
+          <Code
+            lines={[
+              'const contributions = [',
+              ...job.contributions.map((c) => `  ${JSON.stringify(c)},`),
+              '];',
+              ...(job.tech.length ? [`const stack = [${quoted(job.tech)}];`] : []),
+            ]}
+          />
+        </div>
+      </div>
+    ))}
+    <div class="s12 job">
+      <div class="when"><b class="s">"{education.range}"</b></div>
+      <div class="wide">
+        <Code lines={['const education = {', `  school: "${education.school}",`, `  degree: "${education.degree}",`, '};']} />
+      </div>
+    </div>
   </div>
 </section>
-
-<style>
-  .experience-timeline {
-    position: relative;
-    margin-left: 0.25rem;
-    padding-left: 1.35rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  @media (min-width: 768px) {
-    .experience-timeline {
-      margin-left: 0;
-      padding-left: 1.75rem;
-    }
-  }
-
-  .experience-entry {
-    position: relative;
-  }
-
-  .experience-node {
-    position: absolute;
-    left: -1.5rem;
-    top: 0.45rem;
-    width: 11px;
-    height: 11px;
-    border-radius: 9999px;
-    background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
-    box-shadow:
-      0 0 0 3px rgba(6, 10, 20, 0.95),
-      0 0 14px rgba(45, 212, 191, 0.22);
-  }
-
-  @media (min-width: 768px) {
-    .experience-node {
-      left: -1.87rem;
-      top: 0.35rem;
-    }
-  }
-
-  .experience-card {
-    position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 24px 56px -40px rgba(0, 0, 0, 0.75);
-    transition:
-      transform 0.28s ease,
-      border-color 0.28s ease,
-      box-shadow 0.28s ease;
-  }
-
-  .experience-card::before {
-    content: '';
-    position: absolute;
-    left: 1.15rem;
-    right: 1.15rem;
-    top: 0;
-    height: 1px;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.22), rgba(15, 118, 110, 0.26), transparent);
-    opacity: 0.85;
-    pointer-events: none;
-  }
-
-  .experience-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.11);
-    box-shadow:
-      0 28px 60px -38px rgba(0, 0, 0, 0.78),
-      0 0 0 1px rgba(45, 212, 191, 0.04);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .experience-card:hover {
-      transform: none;
-    }
-  }
-
-  .experience-block-label {
-    margin: 0;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(148, 163, 184, 0.95);
-  }
-
-  .experience-impact-label {
-    margin: 0;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(94, 234, 212, 0.82);
-  }
-
-  .experience-bullets {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 0;
-  }
-
-  .experience-impact ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .experience-bullet {
-    margin-top: 0.45rem;
-    height: 6px;
-    width: 6px;
-    flex-shrink: 0;
-    border-radius: 9999px;
-    background: linear-gradient(180deg, rgba(45, 212, 191, 0.85), rgba(15, 118, 110, 0.8));
-    opacity: 0.85;
-  }
-
-  @media (max-width: 767px) {
-    .experience-rail {
-      padding-bottom: 0.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-  }
-</style>

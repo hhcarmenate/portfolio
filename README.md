@@ -1,6 +1,6 @@
 # Henry Carmenate — Portfolio
 
-Single-page portfolio built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/): dark “tech-lux” layout, scroll reveals, and static export for fast hosting.
+Single-page portfolio built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/): two stacked layers (the interface and the code behind it) split by a draggable line, and static export for fast hosting.
 
 **Live site:** [henrycarmenate.com](https://henrycarmenate.com)
 
@@ -8,14 +8,20 @@ Single-page portfolio built with [Astro](https://astro.build/) and [Tailwind CSS
 
 ```
 src/
-├── components/       # Page sections (Hero, Projects, Contact, etc.)
+├── components/       # Page sections, SplitLine (draggable divider), Editor/Code (code layer)
+├── data/
+│   └── site.ts       # All copy: projects, experience, skills, contact, links
 ├── layouts/
 │   └── Layout.astro  # HTML shell, SEO meta, JSON-LD, favicon links
+├── lib/
+│   └── highlight.ts  # Build-time syntax highlighting for the code layer
 ├── pages/
 │   ├── index.astro   # Homepage
 │   └── robots.txt.ts # Generated /robots.txt (sitemap link)
+├── scripts/          # Client behavior: split line, nav, contact form
 └── styles/
-    └── global.css    # Tailwind import, theme variables and global styles
+    ├── global.css    # Tailwind import and font tokens
+    └── split.css     # Two-layer design: colors, layout, sections
 
 public/
 ├── favicon/          # ICO / PNG / apple-touch icons
@@ -67,7 +73,7 @@ After deploy, validate `/robots.txt`, `/sitemap-index.xml`, and use Facebook / L
 
 ## Customize content
 
-Edit files in `src/components/` for copy, links, and sections. Global palette and motion live in `src/styles/global.css`.
+Edit `src/data/site.ts` for copy and links; both layers are rendered from it. Palette and layout live in `src/styles/split.css`.
 
 ## Pendientes (producto y ops)
 
