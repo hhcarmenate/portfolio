@@ -1,24 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BackgroundGlow from '../components/BackgroundGlow.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import Summary from '../components/Summary.astro';
 import Projects from '../components/Projects.astro';
 import Philosophy from '../components/Philosophy.astro';
 import Experience from '../components/Experience.astro';
 import Skills from '../components/Skills.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import SplitLine from '../components/SplitLine.astro';
 
 const title = 'Henry Carmenate — Senior Full-Stack Engineer';
-const description = 'Henry Carmenate — Senior Full-Stack Engineer (Laravel, Vue, AWS). Fintech & SaaS. Portfolio.';
+const description = 'Henry Carmenate — Senior Full-Stack Engineer (Laravel, PHP, Vue.js, .NET, Angular). Fintech, banking & insurance. Portfolio.';
 ---
 
 <Layout title={title} description={description}>
-  <BackgroundGlow />
   <Header />
-  <main id="top" class="relative">
+  <main id="top">
     <Hero />
+    <Summary />
     <Projects />
     <Philosophy />
     <Experience />
@@ -26,4 +27,5 @@ const description = 'Henry Carmenate — Senior Full-Stack Engineer (Laravel, Vu
     <Contact />
   </main>
   <Footer />
+  <SplitLine />
 </Layout>

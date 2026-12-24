@@ -1,0 +1,15 @@
+---
+import { highlight } from '../lib/highlight';
+
+interface Props {
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+---
+
+<div class="code">
+  {lines.map((line) => (
+    <span class="l" style={`--i:${line.search(/\S|$/)}`} set:html={highlight(line.trimStart())} />
+  ))}
+</div>

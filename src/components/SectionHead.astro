@@ -1,0 +1,28 @@
+---
+import { highlight } from '../lib/highlight';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  text?: string;
+  /** Renders the code-layer version, importing this module */
+  module?: string;
+}
+
+const { title, eyebrow, text, module } = Astro.props;
+---
+
+<div class="s12 head">
+  {module ? (
+    <>
+      <div class="h2">{`// ${title}`}</div>
+      <p set:html={highlight(`import ${module} from "./${module}"`)} />
+    </>
+  ) : (
+    <>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </>
+  )}
+</div>
