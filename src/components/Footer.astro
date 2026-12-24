@@ -37,7 +37,7 @@ const connectLinks = [
 
 <footer class="footer-root relative border-t border-white/[0.08]">
   <div
-    class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-teal-400/30 to-transparent px-6 opacity-90"
+    class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-7xl bg-linear-to-r/srgb from-transparent via-teal-400/30 to-transparent px-6 opacity-90"
     aria-hidden="true"
   />
 
@@ -45,7 +45,7 @@ const connectLinks = [
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-5">
         <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-400/85">Henry Carmenate</p>
-        <p class="mt-3 max-w-md text-sm font-semibold leading-snug text-white md:text-base">
+        <p class="mt-3 max-w-md text-sm font-semibold leading-snug text-white md:text-base md:leading-6">
           Senior Full-Stack Engineer — production systems with Laravel, Vue, and AWS.
         </p>
         <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-500">
@@ -54,7 +54,7 @@ const connectLinks = [
 
         <a
           href="#top"
-          class="footer-back-top group mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-white/12 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-slate-200 transition-[border-color,background,color,transform] duration-300 hover:border-teal-400/25 hover:bg-white/[0.06] hover:text-white md:mt-10"
+          class="footer-back-top group mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-gray-200 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-slate-200 transition-[border-color,background,color,transform] duration-300 hover:border-teal-400/25 hover:bg-white/[0.06] hover:text-white md:mt-10"
         >
           <LucideIcon
             icon={ArrowUp}
@@ -91,7 +91,7 @@ const connectLinks = [
               <li>
                 <a
                   href={item.href}
-                  class="footer-connect-card group flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-[border-color,background] duration-300 hover:border-white/14 hover:bg-white/[0.05]"
+                  class="footer-connect-card group flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-[border-color,background] duration-300 hover:bg-white/[0.05]"
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noopener noreferrer' : undefined}
                   aria-label={item.external ? `${item.label} (opens in a new tab)` : item.label}

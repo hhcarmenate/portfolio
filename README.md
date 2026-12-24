@@ -15,7 +15,7 @@ src/
 │   ├── index.astro   # Homepage
 │   └── robots.txt.ts # Generated /robots.txt (sitemap link)
 └── styles/
-    └── global.css    # Theme variables and global styles
+    └── global.css    # Tailwind import, theme variables and global styles
 
 public/
 ├── favicon/          # ICO / PNG / apple-touch icons
@@ -24,11 +24,11 @@ public/
 ├── site.webmanifest
 ```
 
-Root config: `astro.config.mjs`, `tailwind.config.js`, `netlify.toml`, `.env.example`.
+Root config: `astro.config.mjs`, `netlify.toml`, `.env.example`.
 
 ## Requirements
 
-- **Node.js** 20.x (aligned with `netlify.toml`)
+- **Node.js** 24 LTS (aligned with `netlify.toml`; Astro 7 requires 22.23.4 or later)
 
 ## Commands
 

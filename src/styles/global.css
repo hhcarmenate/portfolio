@@ -1,14 +1,92 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import 'tailwindcss' source('../');
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 72px;
-}
+/* Tailwind 3 behavior: hover styles are not gated behind @media (hover: hover) */
+@custom-variant hover (&:hover);
 
-:root {
+@theme {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
 
+  /* Tailwind 3 sRGB values for the shades in use (v4 defaults are different OKLCH colors) */
+  --color-gray-200: #e5e7eb;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-950: #020617;
+  --color-zinc-100: #f4f4f5;
+  --color-red-300: #fca5a5;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+}
+
+/*
+ * Element-level styles live in the base layer: Tailwind 4 utilities are layered,
+ * so unlayered element rules would override them (e.g. the sticky header).
+ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  header,
+  main,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-balance: true;
+  }
+
+  h2 {
+    color: #fafafa;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    position: relative;
+  }
+
+  nav a {
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  /* Tailwind 4 Preflight resets buttons to the default cursor */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+:root {
   /* Editorial dark — zinc neutrals */
   --bg-1: #09090b;
   --bg-2: #0c0c0f;
@@ -58,28 +136,9 @@ body::before {
   opacity: 0.32;
 }
 
-header,
-main,
-footer {
-  position: relative;
-  z-index: 1;
-}
-
-:focus-visible {
-  outline: 2px solid var(--c-primary);
-  outline-offset: 2px;
-}
-
 ::selection {
   background: rgba(45, 212, 191, 0.32);
   color: #fafafa;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  text-balance: true;
 }
 
 h1:not(.hero-headline) {
@@ -87,13 +146,6 @@ h1:not(.hero-headline) {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-h2 {
-  color: #fafafa;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  position: relative;
 }
 
 h2.h2-divider::after {
@@ -281,10 +333,4 @@ h2.h2-divider::after {
   border-top: 1px solid;
   border-image: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.12), transparent) 1;
   margin: 20px 0;
-}
-
-nav a {
-  transition:
-    color 0.25s ease,
-    border-color 0.25s ease;
 }

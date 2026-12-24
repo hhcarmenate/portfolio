@@ -1,6 +1,18 @@
 ---
 // Experience — case-study style timeline (aligned with Hero + Projects)
-const roles = [
+interface Role {
+  company: string;
+  role: string;
+  range: string;
+  /** Shows the "Current" badge */
+  current?: boolean;
+  context: string;
+  contributions: string[];
+  impact: { text: string; highlight?: string; after?: string }[];
+  tech: string[];
+}
+
+const roles: Role[] = [
   {
     company: 'TBO Bank',
     role: 'Senior Full-Stack Engineer',
@@ -144,7 +156,7 @@ const roles = [
                 ))}
               </ul>
 
-              <div class="experience-impact mt-6 rounded-2xl border border-teal-400/18 bg-teal-500/[0.05] px-4 py-3.5 md:px-5 md:py-4">
+              <div class="experience-impact mt-6 rounded-2xl border border-gray-200 bg-teal-500/[0.05] px-4 py-3.5 md:px-5 md:py-4">
                 <p class="experience-impact-label">Impact</p>
                 <ul class="mt-2 space-y-2 text-sm leading-relaxed text-slate-200 md:text-[15px]">
                   {job.impact.map((row) => (
