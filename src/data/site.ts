@@ -8,7 +8,6 @@ export const profile = {
   roles: ['Senior Full-Stack Engineer', 'Backend Engineer', 'Fintech and Platform Engineer'],
   availability: 'Available for remote roles · Miami, FL',
   stack: 'PHP · Laravel · Vue.js · .NET · Angular · SQL · AWS',
-  howIWork: ['Full‑stack ownership', 'APIs & services', 'Architecture that lasts', 'Performance & clarity'],
 };
 
 /** Contact card in the hero */
@@ -28,7 +27,7 @@ export const nav = [
 
 export const stats = [
   { value: '15+', label: 'yrs in production', key: 'yearsInProduction' },
-  { value: '40+', label: 'modules shipped', key: 'modulesShipped' },
+  { value: '40+', label: 'modules migrated', key: 'modulesMigrated' },
   { value: '35%', label: 'load-time win', key: 'loadTimeWin' },
 ];
 
@@ -60,8 +59,8 @@ export const summary = {
 
 export const projectsIntro = {
   eyebrow: 'Selected work',
-  title: 'Real systems, shipped with care',
-  text: 'Product-grade engineering: clear architecture, honest trade-offs, and outcomes you can measure — not demo-only polish.',
+  title: 'What I’m building now',
+  text: 'A personal product in active development, built with the same care as client work.',
 };
 
 export const projects = [
@@ -72,7 +71,7 @@ export const projects = [
     description:
       'A personal project for quinceañeras and weddings, currently in development. Hosts can customize digital invitations, track RSVPs via WhatsApp, and arrange seating by table.',
     highlight: 'The API is built with Laravel and the web app with Vue 3 and Pinia.',
-    impact:
+    decision:
       'Each invitation keeps the template version it was published with, so later design changes won’t affect invitations already sent.',
     tags: ['Laravel', 'PHP', 'Vue.js', 'TypeScript', 'REST APIs'],
     primary: { label: 'Ask about it', href: '#contact' },
@@ -91,12 +90,6 @@ export const projects = [
       '};',
     ],
   },
-];
-
-export const focus = [
-  { name: 'templates', title: 'Templates & UX craft', text: 'High-fidelity event templates — mobile-first, accessible patterns.' },
-  { name: 'automation', title: 'Automation & AI', text: 'Workflow automation and AI-assisted tooling for product teams.' },
-  { name: 'cloud', title: 'Cloud & observability', text: 'Logs, metrics, tracing, and deploy pipelines that hold up in production.' },
 ];
 
 export const principles = [

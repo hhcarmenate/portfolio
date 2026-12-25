@@ -1,15 +1,17 @@
 ---
 import { highlight } from '../lib/highlight';
 
+type Line = string | { text: string; class: string };
+
 interface Props {
-  lines: string[];
+  lines: Line[];
 }
 
-const { lines } = Astro.props;
+const lines = Astro.props.lines.map((l) => (typeof l === 'string' ? { text: l, class: '' } : l));
 ---
 
 <div class="code">
-  {lines.map((line) => (
-    <span class="l" style={`--i:${line.search(/\S|$/)}`} set:html={highlight(line.trimStart())} />
+  {lines.map(({ text, class: className }) => (
+    <span class:list={['l', className]} style={`--i:${text.search(/\S|$/)}`} set:html={highlight(text.trimStart())} />
   ))}
 </div>

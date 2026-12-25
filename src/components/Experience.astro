@@ -3,13 +3,30 @@ import Code from './Code.astro';
 import SectionHead from './SectionHead.astro';
 import { education, experienceIntro, roles } from '../data/site';
 import { quoted } from '../lib/highlight';
+
+/** The latest roles show more, and keep their contributions visible on small screens */
+const LATEST = 3;
+
+const jobs = roles.map((job, i) => {
+  const brief = i >= LATEST;
+  const shown = brief ? 2 : 3;
+  const id = `job-${i + 1}`;
+  return {
+    ...job,
+    id,
+    brief,
+    shown,
+    more: Math.max(0, job.contributions.length - shown),
+    controls: [`${id}-contributions`, brief && job.impact && `${id}-impact`].filter(Boolean).join(' '),
+  };
+});
 ---
 
 <section id="experience" class="duo sec">
   <div class="lay out">
     <SectionHead {...experienceIntro} />
-    {roles.map((job) => (
-      <article class="s12 job">
+    {jobs.map((job) => (
+      <article class:list={['s12 job', { brief: job.brief }]} data-job={job.id}>
         <div class="when">{job.range}</div>
         <div>
           <h3>{job.company}</h3>
@@ -19,13 +36,28 @@ import { quoted } from '../lib/highlight';
             <ul class="chips" aria-label={`${job.company} — technologies`}>{job.tech.map((t) => <li>{t}</li>)}</ul>
           )}
         </div>
-        <div>
+        <div class="detail">
           <h4>Contributions</h4>
-          <ul>{job.contributions.map((c) => <li>{c}</li>)}</ul>
+          <ul id={`${job.id}-contributions`}>
+            {job.contributions.map((c, i) => <li class:list={{ more: i >= job.shown }}>{c}</li>)}
+          </ul>
+          {(job.more > 0 || job.brief) && (
+            <button
+              type="button"
+              class:list={['toggle', { small: job.more === 0 }]}
+              aria-expanded="false"
+              aria-controls={job.controls}
+            >
+              <span class="t-more">Show {job.more} more</span>
+              <span class="t-details">Show details</span>
+              <span class="t-less">Show less</span>
+              <span class="sr-only"> — {job.company}</span>
+            </button>
+          )}
           {job.impact && (
             <>
               <h4>Impact</h4>
-              <ul>{job.impact.map((row) => <li>{row.text}{row.highlight && <strong>{row.highlight}</strong>}{row.after}</li>)}</ul>
+              <ul id={`${job.id}-impact`}>{job.impact.map((row) => <li>{row.text}{row.highlight && <strong>{row.highlight}</strong>}{row.after}</li>)}</ul>
             </>
           )}
         </div>
@@ -41,14 +73,19 @@ import { quoted } from '../lib/highlight';
   </div>
   <div class="lay in" aria-hidden="true">
     <SectionHead title={experienceIntro.title} module="experience" />
-    {roles.map((job) => (
-      <div class="s12 job">
+    {jobs.map((job) => (
+      <div class:list={['s12 job', { brief: job.brief }]} data-job={job.id}>
         <div class="when"><b class="s">"{job.range}"</b></div>
         <div class="wide">
           <Code
             lines={[
               'const contributions = [',
-              ...job.contributions.map((c) => `  ${JSON.stringify(c)},`),
+              ...job.contributions.map((c, i) => ({
+                text: `  ${JSON.stringify(c)},`,
+                class: i < job.shown ? 'item' : 'item more',
+              })),
+              ...(job.more ? [{ text: `  // ${job.more} more`, class: 'fold' }] : []),
+              { text: `  // ${job.contributions.length} items`, class: 'fold all' },
               '];',
               ...(job.tech.length ? [`const stack = [${quoted(job.tech)}];`] : []),
             ]}
@@ -59,8 +96,12 @@ import { quoted } from '../lib/highlight';
     <div class="s12 job">
       <div class="when"><b class="s">"{education.range}"</b></div>
       <div class="wide">
-        <Code lines={['const education = {', `  school: "${education.school}",`, `  degree: "${education.degree}",`, '};']} />
+        <Code lines={[`const school = "${education.school}";`, `const degree = "${education.degree}";`]} />
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  import '../scripts/experience';
+</script>
