@@ -60,7 +60,7 @@ export const summary = {
 export const projectsIntro = {
   eyebrow: 'Selected work',
   title: 'What I’m building now',
-  text: 'A personal product in active development, built with the same care as client work.',
+  text: 'Personal projects in active development, built with the same care as client work.',
 };
 
 export const projects = [
@@ -87,6 +87,33 @@ export const projects = [
       '    seating: "Arranged by table",',
       '  },',
       '  stack: ["Laravel", "Vue 3", "Pinia", "TypeScript"],',
+      '};',
+    ],
+  },
+  {
+    file: 'stet.ts',
+    kind: 'Open-source project',
+    title: 'Stet — AI Editorial Team',
+    description:
+      'An open-source command-line tool that turns a technical topic into a sourced LinkedIn draft. Separate AI sessions research, write and edit each post.',
+    highlight:
+      'Built in Go using only the standard library. Only the researcher can use the web; the writer and editor have no tools.',
+    decision:
+      'Each approval is tied to the exact text, so any later change voids it, and a person confirms the final draft.',
+    tags: ['Go', 'AI Agents', 'Claude Code', 'CLI', 'Open source'],
+    primary: { label: 'View on GitHub', href: 'https://github.com/hhcarmenate/stet' },
+    secondary: { label: 'See related skills', href: '#skills' },
+    code: [
+      'export const project: Project = {',
+      '  name: "Stet",',
+      '  kind: "Open-source project",',
+      '  roles: {',
+      '    researcher: "Finds sources on the web",',
+      '    writer: "Drafts from the research",',
+      '    editor: "Approves or blocks the draft",',
+      '  },',
+      '  approval: "Tied to the exact text",',
+      '  stack: ["Go", "Claude Code"],',
       '};',
     ],
   },
@@ -279,6 +306,7 @@ export const skills = [
     tags: [
       'Laravel · PHP',
       '.NET · Hangfire',
+      'Go',
       'API Design (REST)',
       'Modular Systems',
       'Event-driven design',
@@ -329,6 +357,11 @@ export const skills = [
       'Code Reviews',
       'AI-assisted development',
       'Spec-driven workflows',
+      'AI agents · Multi-agent workflows',
+      'Claude Code · Subagents',
+      'Agent skills & plugins',
+      'Prompt design · Structured outputs',
+      'Agent permissions · Human review',
     ],
   },
 ];
