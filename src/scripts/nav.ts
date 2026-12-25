@@ -8,6 +8,7 @@ const header = document.querySelector('header')!;
 
 function update() {
   const line = header.getBoundingClientRect().height + 8;
+  // Above the first section (hero and summary) nothing is active
   const active = sections.filter((s) => s.getBoundingClientRect().top <= line).at(-1)?.id;
   links.forEach((l) => {
     if (l.dataset.section === active) l.setAttribute('aria-current', 'true');
@@ -16,16 +17,17 @@ function update() {
 }
 
 let ticking = false;
-window.addEventListener(
-  'scroll',
-  () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      update();
-      ticking = false;
-    });
-  },
-  { passive: true }
-);
-update();
+function schedule() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    update();
+    ticking = false;
+  });
+}
+
+window.addEventListener('scroll', schedule, { passive: true });
+window.addEventListener('pageshow', schedule);
+// Sections also move without any scrolling: rotation, late fonts, roles that expand or collapse.
+// The observer reports once on start, which covers the first paint.
+new ResizeObserver(schedule).observe(document.body);

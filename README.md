@@ -18,7 +18,7 @@ src/
 ├── pages/
 │   ├── index.astro   # Homepage
 │   └── robots.txt.ts # Generated /robots.txt (sitemap link)
-├── scripts/          # Client behavior: split line, nav, contact form
+├── scripts/          # Client behavior: split line, experience toggles, nav, contact form
 └── styles/
     ├── global.css    # Tailwind import and font tokens
     └── split.css     # Two-layer design: colors, layout, sections

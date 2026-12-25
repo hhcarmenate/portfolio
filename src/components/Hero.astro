@@ -17,7 +17,6 @@ const isExternal = (href: string) => href.startsWith('http');
 
     <div class="s4 intro">
       <p class="tag">Building scalable, production‑grade software — end to end.</p>
-      <ul class="chips" aria-label="How I work">{profile.howIWork.map((h) => <li>{h}</li>)}</ul>
       <div class="btns">
         <a class="btn" href="#contact" aria-label="Get in touch via contact section">Get in touch</a>
         <a class="btn ghost" href="#projects" aria-label="View selected work and projects">View selected work</a>
@@ -61,7 +60,6 @@ const isExternal = (href: string) => href.startsWith('http');
           `  roles: [${quoted(profile.roles)}],`,
           '  builds: "scalable, production‑grade software",',
           '  scope: "end to end",',
-          `  howIWork: [${quoted(profile.howIWork)}],`,
           '};',
         ]}
       />

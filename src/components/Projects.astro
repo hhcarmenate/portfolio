@@ -1,7 +1,7 @@
 ---
 import Editor from './Editor.astro';
 import SectionHead from './SectionHead.astro';
-import { focus, projects, projectsIntro } from '../data/site';
+import { projects, projectsIntro } from '../data/site';
 ---
 
 <section id="projects" class="duo sec">
@@ -25,32 +25,15 @@ import { focus, projects, projectsIntro } from '../data/site';
         <div class="panel">
           <h4>Technical highlight</h4>
           <p class="big-note">{p.highlight}</p>
-          <h4>Impact</h4>
-          <p>{p.impact}</p>
+          <h4>Design decision</h4>
+          <p>{p.decision}</p>
           <ul class="chips" aria-label={`${p.title} — focus tags`}>{p.tags.map((t) => <li>{t}</li>)}</ul>
         </div>
       </div>
     </div>
     <div class="lay in" aria-hidden="true">
-      <Editor class="s5 ptext" file="README.md" lines={['// Technical highlight', `// ${p.highlight}`, '', '// Impact', `// ${p.impact}`]} />
+      <Editor class="s5 ptext" file="README.md" lines={['// Technical highlight', `// ${p.highlight}`, '', '// Design decision', `// ${p.decision}`]} />
       <Editor class:list={['s7 shot', { flip: i % 2 }]} file={p.file} lines={p.code} />
     </div>
   </article>
 ))}
-
-<section class="duo tail">
-  <div class="lay out">
-    <h3 class="s12 sub">Engineering focus</h3>
-    {focus.map((f) => <div class="s4 box"><h4>{f.title}</h4><p>{f.text}</p></div>)}
-  </div>
-  <div class="lay in" aria-hidden="true">
-    <div class="s12 sub"><b class="c">// Engineering focus</b></div>
-    {focus.map((f) => (
-      <Editor
-        class="s4 box"
-        file={`${f.name}.ts`}
-        lines={[`export const ${f.name} = {`, `  focus: ${JSON.stringify(f.title)},`, '};']}
-      />
-    ))}
-  </div>
-</section>
